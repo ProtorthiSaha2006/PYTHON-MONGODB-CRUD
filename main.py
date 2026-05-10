@@ -1,23 +1,10 @@
-from pymongo import MongoClient
-import sys
+from connection_db import get_db_connection
 
-# --- DATABASE CONNECTION ---
-try:
-    # We add a 2-second timeout so the program doesn't hang forever if MongoDB is off
-    client = MongoClient("mongodb://localhost:27017", serverSelectionTimeoutMS=2000)
-    
-    # This line triggers a connection attempt immediately to check if the server is live
-    client.server_info() 
-    
-    db = client["newdb"]
-    products = db["products"]
-    print("Connected to MongoDB successfully!")
+db = get_db_connection()
+if db is None:
+    exit()
 
-except Exception as e:
-    print("--- ERROR ---")
-    print("Could not connect to MongoDB. Please ensure the MongoDB service is running.")
-    print(f"Details: {e}")
-    sys.exit() # Stops the program if the database isn't found
+products = db["products"]
 
 # --- FUNCTIONS ---
 

@@ -35,7 +35,7 @@ Make sure the following are installed on your system before running the project:
 **1. Clone the repository** *(once uploaded to GitHub)*
 
 ```bash
-git clone https://github.com/<your-username>/PYTHON-MONGODB-CRUD.git
+git clone https://github.com/ProtorthiSaha2006/PYTHON-MONGODB-CRUD.git
 cd PYTHON-MONGODB-CRUD
 ```
 
@@ -48,9 +48,29 @@ pip install -r requirements.txt
 > `requirements.txt` contains:
 > ```
 > pymongo
+> python-dotenv
 > ```
 
-**3. Start the MongoDB service**
+---
+
+## 🔐 Environment Variables
+
+This project uses a `.env` file to keep your database configuration secure and out of the code.
+
+Create a `.env` file in the root of the project folder with the following contents:
+
+```env
+MONGO_URI=mongodb://localhost:27017
+DATABASE_NAME=your_database_name
+```
+
+> ⚠️ The `.env` file is listed in `.gitignore` and will **never be uploaded to GitHub**. Never share it publicly.
+
+---
+
+## ▶️ Running the Program
+
+**1. Start the MongoDB service**
 
 On **Windows** (run Command Prompt as Administrator):
 ```bash
@@ -67,18 +87,13 @@ On **macOS**:
 brew services start mongodb-community
 ```
 
----
-
-## ▶️ Running the Program
+**2. Run the program**
 
 ```bash
 python main.py
 ```
 
-If MongoDB is running correctly, you will see:
-```
-Connected to MongoDB successfully!
-```
+If MongoDB is running correctly, the menu will appear immediately.
 
 ---
 
@@ -109,13 +124,6 @@ Connected to MongoDB successfully!
 
 ## 🗄️ Database Details
 
-| Setting | Value |
-|---------|-------|
-| Host | `localhost` |
-| Port | `27017` |
-| Database | `newdb` |
-| Collection | `products` |
-
 Each document stored in MongoDB follows this structure:
 
 ```json
@@ -127,6 +135,8 @@ Each document stored in MongoDB follows this structure:
 }
 ```
 
+The database and collection are configured via your `.env` file. The collection used is `products`.
+
 ---
 
 ## 📁 Project Structure
@@ -134,16 +144,40 @@ Each document stored in MongoDB follows this structure:
 ```
 PYTHON-MONGODB-CRUD/
 │
-├── main.py              # Main application script
+├── main.py              # Main application script with menu and CRUD functions
+├── connection_db.py     # Database connection logic using environment variables
+├── .env                 # Your local MongoDB credentials (never uploaded to GitHub)
+├── .gitignore           # Ensures .env and other sensitive files are ignored
 ├── requirements.txt     # Python dependencies
 └── README.md            # Project documentation
 ```
 
 ---
 
+## 🙈 .gitignore
+
+The following are excluded from version control:
+
+```
+# Secrets
+.env
+
+# Python clutter
+__pycache__/
+*.py[cod]
+.vscode/
+
+# Environments
+venv/
+.env/
+```
+
+---
+
 ## ⚠️ Error Handling
 
-- If MongoDB is **not running**, the program exits immediately with a helpful error message instead of hanging indefinitely (connection timeout is set to 2 seconds).
+- If MongoDB is **not running**, the program exits immediately with a helpful error message instead of hanging (connection timeout is set to 2 seconds).
+- If the database connection returns `None`, the program exits safely before any operations are attempted.
 - Invalid inputs such as entering text where a number is expected are caught gracefully without crashing.
 - Searching, updating, or deleting a non-existent product ID returns a clear "not found" message.
 
@@ -154,8 +188,9 @@ PYTHON-MONGODB-CRUD/
 | Technology | Purpose |
 |------------|---------|
 | Python 3 | Core programming language |
-| MongoDB | NoSQL database for storing records |
+| MongoDB | NoSQL database for storing product records |
 | PyMongo | Python driver to connect and interact with MongoDB |
+| python-dotenv | Loads MongoDB credentials securely from `.env` file |
 
 ---
 
